@@ -1,0 +1,79 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="ZC_R602_ARIBA_REP_LR_CDS" xml:lang="en" sap:schema-version="1"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.SchemaVersion" String="1.0.0"/>
+			<EntityType Name="ZC_R602_ARIBA_REP_LRType" sap:label="Ariba Reporting - List Report" sap:content-version="1">
+				<Key><PropertyRef Name="Vendor"/><PropertyRef Name="PurchaseOrder"/><PropertyRef Name="InboundDelivery"/></Key><Property Name="Vendor" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase"
+					sap:filter-restriction="multi-value" sap:label="Vendor" sap:quickinfo="Account Number of Vendor or Creditor" sap:value-list="standard"/><Property Name="PurchaseOrder" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="PO #"
+					sap:quickinfo="Purchasing Document Number"/><Property Name="InboundDelivery" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase"
+					sap:label="Inbound Delivery" sap:quickinfo="Delivery"/><Property Name="Name1" Type="Edm.String" MaxLength="35" sap:label="Supplier Name" sap:quickinfo="Name 1"/><Property Name="SupplierName" Type="Edm.String" MaxLength="50" sap:display-format="UpperCase" sap:label="Supplier Name"/><Property Name="GoLiveDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Go Live Date"
+					sap:quickinfo="Ariba/Supplier Go Live Date"/><Property Name="POConfirmationDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="PO Confirmation"
+					sap:quickinfo="Ariba/Supplier PO Confirmation Date"/><Property Name="ASNConfirmationDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="ASN Confirmation"
+					sap:quickinfo="Ariba/Supplier ASN Confirmation Date"/><Property Name="INVConfirmationDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Invoice Confirmation"
+					sap:quickinfo="Ariba/Supplier Invoice Confirmation Date"/><Property Name="POCreationDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:filter-restriction="multi-value"
+					sap:label="PO Creation" sap:quickinfo="Date on which the record was created"/><Property Name="InboundDeliveryCreatedBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="IBD Created By"
+					sap:quickinfo="Name of Person Responsible for Creating the Object"/><Property Name="InboundDeliveryCreatedOn" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="IBD Created On"
+					sap:quickinfo="Date on which the record was created"/><Property Name="ASNMonth" Type="Edm.String" MaxLength="9" sap:display-format="UpperCase" sap:filter-restriction="multi-value"
+					sap:label="ASN Month"/><Property Name="Plant" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:filter-restriction="multi-value" sap:label="Plant"
+					sap:value-list="standard"/><Property Name="DiscardRecord" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Discard"/><Property Name="AribaASN" Type="Edm.Byte" sap:label="Ariba ASN Count"/><Property Name="NonAribaASN" Type="Edm.Byte" sap:label="NonAriba ASN Count"/><NavigationProperty Name="to_PlantF4" Relationship="ZC_R602_ARIBA_REP_LR_CDS.assoc_7510C146CABC5C9C395BA39D20A679D2"
+					FromRole="FromRole_assoc_7510C146CABC5C9C395BA39D20A679D2" ToRole="ToRole_assoc_7510C146CABC5C9C395BA39D20A679D2"/><NavigationProperty Name="to_VendorF4" Relationship="ZC_R602_ARIBA_REP_LR_CDS.assoc_1BFFEF4B800DD7EFBFB9E108E767F4E4"
+					FromRole="FromRole_assoc_1BFFEF4B800DD7EFBFB9E108E767F4E4" ToRole="ToRole_assoc_1BFFEF4B800DD7EFBFB9E108E767F4E4"/></EntityType>
+			<EntityType Name="ZC_R602_ARIBA_REP_PLANTVHType" sap:label="Ariba Reporting - OVP - VH for Plant" sap:content-version="1">
+				<Key><PropertyRef Name="Plant"/></Key><Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="PlantName"
+					sap:label="Plant"/><Property Name="PlantName" Type="Edm.String" MaxLength="30" sap:label="Plant Name"/></EntityType>
+			<EntityType Name="ZC_R602_ARIBA_REP_VENDVHType" sap:label="Ariba Reporting - OVP - VH for Vendor" sap:content-version="1">
+				<Key><PropertyRef Name="lifnr"/></Key><Property Name="lifnr" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:text="SupplierName"
+					sap:label="Vendor" sap:quickinfo="Account Number of Vendor or Creditor"/><Property Name="SupplierName" Type="Edm.String" MaxLength="50" sap:display-format="UpperCase"/></EntityType>
+			<Association Name="assoc_1BFFEF4B800DD7EFBFB9E108E767F4E4" sap:content-version="1"><End Type="ZC_R602_ARIBA_REP_LR_CDS.ZC_R602_ARIBA_REP_LRType" Multiplicity="1" Role="FromRole_assoc_1BFFEF4B800DD7EFBFB9E108E767F4E4"/><End Type="ZC_R602_ARIBA_REP_LR_CDS.ZC_R602_ARIBA_REP_VENDVHType" Multiplicity="0..1" Role="ToRole_assoc_1BFFEF4B800DD7EFBFB9E108E767F4E4"/></Association>
+			<Association Name="assoc_7510C146CABC5C9C395BA39D20A679D2" sap:content-version="1"><End Type="ZC_R602_ARIBA_REP_LR_CDS.ZC_R602_ARIBA_REP_LRType" Multiplicity="1" Role="FromRole_assoc_7510C146CABC5C9C395BA39D20A679D2"/><End Type="ZC_R602_ARIBA_REP_LR_CDS.ZC_R602_ARIBA_REP_PLANTVHType" Multiplicity="0..1" Role="ToRole_assoc_7510C146CABC5C9C395BA39D20A679D2"/></Association>
+			<EntityContainer Name="ZC_R602_ARIBA_REP_LR_CDS_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="ZC_R602_ARIBA_REP_LR" EntityType="ZC_R602_ARIBA_REP_LR_CDS.ZC_R602_ARIBA_REP_LRType" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:content-version="1"/><EntitySet Name="ZC_R602_ARIBA_REP_PLANTVH" EntityType="ZC_R602_ARIBA_REP_LR_CDS.ZC_R602_ARIBA_REP_PLANTVHType" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZC_R602_ARIBA_REP_VENDVH" EntityType="ZC_R602_ARIBA_REP_LR_CDS.ZC_R602_ARIBA_REP_VENDVHType" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+				<AssociationSet Name="assoc_7510C146CABC5C9C395BA39D20A679D2" Association="ZC_R602_ARIBA_REP_LR_CDS.assoc_7510C146CABC5C9C395BA39D20A679D2"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZC_R602_ARIBA_REP_LR" Role="FromRole_assoc_7510C146CABC5C9C395BA39D20A679D2"/><End EntitySet="ZC_R602_ARIBA_REP_PLANTVH" Role="ToRole_assoc_7510C146CABC5C9C395BA39D20A679D2"/></AssociationSet>
+				<AssociationSet Name="assoc_1BFFEF4B800DD7EFBFB9E108E767F4E4" Association="ZC_R602_ARIBA_REP_LR_CDS.assoc_1BFFEF4B800DD7EFBFB9E108E767F4E4"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZC_R602_ARIBA_REP_LR" Role="FromRole_assoc_1BFFEF4B800DD7EFBFB9E108E767F4E4"/><End EntitySet="ZC_R602_ARIBA_REP_VENDVH" Role="ToRole_assoc_1BFFEF4B800DD7EFBFB9E108E767F4E4"/></AssociationSet>
+			</EntityContainer>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZC_R602_ARIBA_REP_LR_CDS.ZC_R602_ARIBA_REP_LRType/Vendor">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="Ariba Reporting - OVP - VH for Vendor"/><PropertyValue Property="CollectionPath" String="ZC_R602_ARIBA_REP_VENDVH"/><PropertyValue Property="SearchSupported" Bool="true"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="Vendor"/><PropertyValue Property="ValueListProperty" String="lifnr"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="SupplierName"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZC_R602_ARIBA_REP_LR_CDS.ZC_R602_ARIBA_REP_LRType/Plant">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="Ariba Reporting - OVP - VH for Plant"/><PropertyValue Property="CollectionPath" String="ZC_R602_ARIBA_REP_PLANTVH"/><PropertyValue Property="SearchSupported" Bool="true"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/><PropertyValue Property="ValueListProperty" String="Plant"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="PlantName"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZC_R602_ARIBA_REP_LR_CDS.ZC_R602_ARIBA_REP_PLANTVHType">
+				<Annotation Term="Common.SemanticKey">
+					<Collection>
+						<PropertyPath>Plant</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZC_R602_ARIBA_REP_LR_CDS.ZC_R602_ARIBA_REP_VENDVHType">
+				<Annotation Term="Common.SemanticKey">
+					<Collection>
+						<PropertyPath>lifnr</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self" href="./sap/ZC_R602_ARIBA_REP_LR_CDS/$metadata"/><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version" href="./sap/ZC_R602_ARIBA_REP_LR_CDS/$metadata"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>
